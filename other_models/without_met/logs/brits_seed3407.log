@@ -1,0 +1,143 @@
+[2026-05-18 15:03:22] RUN seed_configs/brits_seed3407.yaml
+========== Benchmark data ==========
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+data shape: (10704, 28, 47)
+targets: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+target observed ratio: 0.795235
+met features: []
+split T: train=7492, val=1605, test=1607
+====================================
+[MODEL] brits
+[OUTPUT_DIR] /home/fanyunkai/FYK_Saits_feature/other_models/without_met/baseline_no_met_results/brits/seed3407/results
+[INFO] train dataset windows: 9624 | T=7492, S=28, stride=12
+[INFO] val dataset windows: 1947 | T=1605, S=28, stride=12
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 001 | train loss 0.288499 | val rmse 0.363947
+[INFO] saved best_model.pt at epoch 1, val_rmse=0.363947
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 002 | train loss 0.206141 | val rmse 0.393162
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 003 | train loss 0.197377 | val rmse 0.340952
+[INFO] saved best_model.pt at epoch 3, val_rmse=0.340952
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 004 | train loss 0.198321 | val rmse 0.358275
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 005 | train loss 0.187951 | val rmse 0.330066
+[INFO] saved best_model.pt at epoch 5, val_rmse=0.330066
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 006 | train loss 0.185796 | val rmse 0.341433
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 007 | train loss 0.179408 | val rmse 0.352168
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 008 | train loss 0.177537 | val rmse 0.343097
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 009 | train loss 0.176175 | val rmse 0.339660
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 010 | train loss 0.169262 | val rmse 0.332364
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 011 | train loss 0.170860 | val rmse 0.369651
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 012 | train loss 0.175713 | val rmse 0.345068
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 013 | train loss 0.168676 | val rmse 0.337028
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 014 | train loss 0.173120 | val rmse 0.325407
+[INFO] saved best_model.pt at epoch 14, val_rmse=0.325407
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 015 | train loss 0.165171 | val rmse 0.326651
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 016 | train loss 0.169899 | val rmse 0.324968
+[INFO] saved best_model.pt at epoch 16, val_rmse=0.324968
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 017 | train loss 0.159087 | val rmse 0.322148
+[INFO] saved best_model.pt at epoch 17, val_rmse=0.322148
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 018 | train loss 0.155860 | val rmse 0.309848
+[INFO] saved best_model.pt at epoch 18, val_rmse=0.309848
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 019 | train loss 0.151491 | val rmse 0.327004
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 020 | train loss 0.155522 | val rmse 0.305578
+[INFO] saved best_model.pt at epoch 20, val_rmse=0.305578
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 021 | train loss 0.146295 | val rmse 0.312268
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 022 | train loss 0.145435 | val rmse 0.305949
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 023 | train loss 0.143204 | val rmse 0.304377
+[INFO] saved best_model.pt at epoch 23, val_rmse=0.304377
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 024 | train loss 0.140969 | val rmse 0.308130
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 025 | train loss 0.138939 | val rmse 0.320564
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 026 | train loss 0.144718 | val rmse 0.298737
+[INFO] saved best_model.pt at epoch 26, val_rmse=0.298737
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 027 | train loss 0.143809 | val rmse 0.314800
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 028 | train loss 0.142034 | val rmse 0.307787
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 029 | train loss 0.135979 | val rmse 0.300058
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 030 | train loss 0.137159 | val rmse 0.316264
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 031 | train loss 0.136775 | val rmse 0.299920
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 032 | train loss 0.134903 | val rmse 0.301643
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 033 | train loss 0.137076 | val rmse 0.307327
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 034 | train loss 0.133649 | val rmse 0.302231
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 035 | train loss 0.136906 | val rmse 0.306944
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 036 | train loss 0.129325 | val rmse 0.298387
+[INFO] saved best_model.pt at epoch 36, val_rmse=0.298387
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 037 | train loss 0.134732 | val rmse 0.299440
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 038 | train loss 0.128439 | val rmse 0.305327
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 039 | train loss 0.130950 | val rmse 0.303269
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 040 | train loss 0.132240 | val rmse 0.304074
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 041 | train loss 0.128911 | val rmse 0.300582
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 042 | train loss 0.132064 | val rmse 0.302233
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 043 | train loss 0.133676 | val rmse 0.305527
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 044 | train loss 0.132532 | val rmse 0.310371
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 045 | train loss 0.126711 | val rmse 0.305881
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+Epoch 046 | train loss 0.130083 | val rmse 0.311495
+[EARLY STOP] epoch=46, best_val_rmse=0.298387
+[TEST-brits-L6]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.177673 | rmse 0.295578 | r2 0.908315 | nse 0.908315 | count 64680 | block_length 6 | loss 0.087366
+[TEST-brits-L18]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.223966 | rmse 0.378257 | r2 0.852411 | nse 0.852411 | count 194040 | block_length 18 | loss 0.143078
+[TEST-brits-L42]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.264560 | rmse 0.431427 | r2 0.802877 | nse 0.802877 | count 452340 | block_length 42 | loss 0.186129
+[TEST-brits-L84]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.310760 | rmse 0.490926 | r2 0.744641 | nse 0.744641 | count 780780 | block_length 84 | loss 0.241009
+[TEST-brits-L126]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.356293 | rmse 0.540748 | r2 0.667717 | nse 0.667717 | count 799470 | block_length 126 | loss 0.292409
+[TEST-brits-L168]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.388669 | rmse 0.603838 | r2 0.594334 | nse 0.594334 | count 522480 | block_length 168 | loss 0.364621
+[TEST-brits-L210]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.385401 | rmse 0.580344 | r2 0.564995 | nse 0.564995 | count 347550 | block_length 210 | loss 0.336799
+[TEST-brits-L252]
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+mae 0.373836 | rmse 0.563987 | r2 0.526636 | nse 0.526636 | count 219240 | block_length 252 | loss 0.318082
+[DONE]

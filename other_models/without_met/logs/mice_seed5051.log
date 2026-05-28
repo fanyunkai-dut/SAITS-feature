@@ -1,0 +1,29 @@
+[2026-05-19 06:21:37] RUN seed_configs/mice_seed5051.yaml
+========== Benchmark data ==========
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+data shape: (10704, 28, 47)
+targets: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+target observed ratio: 0.795235
+met features: []
+split T: train=7492, val=1605, test=1607
+====================================
+[MODEL] mice
+[OUTPUT_DIR] /home/fanyunkai/FYK_Saits_feature/other_models/without_met/baseline_no_met_results/mice/seed5051/results
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L6] rmse=0.981478 mae=0.766703 r2=-0.010917 count=64680
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L18] rmse=0.990532 mae=0.772732 r2=-0.012089 count=194040
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L42] rmse=0.977153 mae=0.761463 r2=-0.011224 count=452340
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L84] rmse=0.976761 mae=0.766882 r2=-0.010870 count=780780
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L126] rmse=0.946548 mae=0.741067 r2=-0.018129 count=799470
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L168] rmse=0.956847 mae=0.736046 r2=-0.018620 count=522480
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L210] rmse=0.890029 mae=0.681166 r2=-0.023133 count=347550
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-mice-L252] rmse=0.828966 mae=0.638217 r2=-0.022656 count=219240
+[DONE]

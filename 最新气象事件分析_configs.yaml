@@ -1,0 +1,71 @@
+# Meteorological-event analysis config for the current main model:
+# SAITS + upstream + downstream + meteorological residuals + sigmoid source gate.
+
+main_model:
+  # 修改成你服务器上的真实目录。
+  root: /home/fanyunkai/FYK_Saits_feature/saits_5.3_气象和上下游门控
+  train_script: /home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py
+  seeds: [42, 2024, 3407, 5051]
+
+  # 你的实际 seed config 命名是 seed_configs/saits_seed42.yaml 这一类，所以这一项放第一位。
+  config_candidates:
+    - "{root}/seed_configs/saits_seed{seed}.yaml"
+    - "{root}/seed_configs/saits_up_down_met_sigmoid_gate_seed{seed}.yaml"
+    - "{root}/seed{seed}/results/used_config.yaml"
+    - "{root}/seed{seed}/results/config.yaml"
+    - "{root}/seed{seed}/config.yaml"
+
+  checkpoint_candidates:
+    - "{root}/seed{seed}/results/best_model.pt"
+    - "{root}/seed{seed}/best_model.pt"
+
+block_lengths: [6, 18, 42, 84, 126, 168, 210, 252]
+
+output_dir: /home/fanyunkai/FYK_Saits_feature/val/val_6_最新气象事件分析
+analysis_num_workers: 0
+batch_size_override: 4
+
+# Event scheme explanation:
+# method=dry_q75:
+#   dry: variable <= dry_threshold
+#   rain_nonheavy: variable > dry_threshold and <= wet-positive q75
+#   heavy_rain: variable > wet-positive q75
+# method=quantile3:
+#   low: <= q50; moderate: q50-q75; high: > q75
+# Thresholds are computed from the raw-valued test-split meteorological feature, pooled over all stations/times.
+event_schemes:
+  - name: P24_rain
+    variable: P24
+    method: dry_q75
+    dry_threshold: 0.0
+    dry_epsilon: 1.0e-8
+    heavy_quantile: 0.75
+    extreme_quantile: 0.90
+    use_extreme_bin: false
+
+  - name: P72_rain
+    variable: P72
+    method: dry_q75
+    dry_threshold: 0.0
+    dry_epsilon: 1.0e-8
+    heavy_quantile: 0.75
+    extreme_quantile: 0.90
+    use_extreme_bin: false
+
+  - name: Imax24_intensity
+    variable: Imax24
+    method: quantile3
+    q_low: 0.50
+    q_high: 0.75
+
+  - name: API72_wetness
+    variable: API72
+    method: quantile3
+    q_low: 0.50
+    q_high: 0.75
+    
+  - name: T_now_temperature
+    variable: T_now
+    method: quantile3
+    q_low: 0.25
+    q_high: 0.75

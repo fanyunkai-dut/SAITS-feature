@@ -1,0 +1,134 @@
+# Indicator-level improvement heatmap config for the latest main model.
+# Latest main model: SAITS + bidirectional spatial residuals + meteorological residuals + sigmoid source gate.
+
+output_dir: /home/fanyunkai/FYK_Saits_feature/val/val_3_最新热力图
+
+seeds: [42, 2024, 3407, 5051]
+lengths: [6, 18, 42, 84, 126, 168, 210, 252]
+
+# Your five target indicators. These names must match the `target` column in test_metrics_by_target_L*.csv.
+target_order: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+target_labels:
+  总氮: 'TN'
+  总磷: 'TP'
+  水温: 'WT'
+  pH: 'pH'
+  溶解氧: 'DO'
+
+# Long-gap summaries used in long_gap_summary.csv.
+# You can adjust this definition depending on the paper narrative.
+long_lengths: [84, 126, 168, 210, 252]
+very_long_lengths: [168, 210, 252]
+
+# Model roots. Each root should contain seed*/results/test_metrics_by_target_L*.csv.
+# Keep enabled=false for models that are not ready or whose root path has not been corrected.
+models:
+  pure:
+    label: 'Pure SAITS'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_1_baseline
+    enabled: true
+
+  met:
+    label: 'SAITS + meteorological residual'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_2_指标级气象
+    enabled: true
+
+  # Correct upstream direction: your matrix semantics are A[target, upstream]=1.
+  # Please change this root to your actual SAITS + correct-upstream residual directory.
+  upstream:
+    label: 'SAITS + upstream residual'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_3.2_指标级上游
+    enabled: true
+
+  # Old reverse/downstream direction model. Change the root if you want this heatmap.
+  downstream:
+    label: 'SAITS + downstream/reverse residual'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_3_指标级下游
+    enabled: true
+
+  updown:
+    label: 'SAITS + bidirectional spatial residual'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_3.3_指标级上下游
+    enabled: true
+
+  simple_add:
+    label: 'SAITS + BiSpatial + Met, simple addition'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_4.3_气象和上下游简单叠加
+    enabled: true
+
+  sigmoid_main:
+    label: 'SAITS + BiSpatial + Met, sigmoid gate'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_5.3_气象和上下游门控
+    enabled: true
+
+  scale_gate:
+    label: 'SAITS + BiSpatial + Met, scale gate'
+    root: /home/fanyunkai/FYK_Saits_feature/saits_6.3_气象和上下游调节门控
+    enabled: true
+
+# Comparisons to generate as heatmaps.
+# Positive values mean the variant has lower RMSE than baseline.
+comparisons:
+  main_sigmoid_vs_pure:
+    baseline: pure
+    variant: sigmoid_main
+    metric: rmse
+    title: '(a) Proposed model: BiSpatial + Met sigmoid gate vs Pure SAITS'
+    enabled: true
+
+  met_vs_pure:
+    baseline: pure
+    variant: met
+    metric: rmse
+    title: '(b) Meteorological residual vs Pure SAITS'
+    enabled: true
+
+  updown_vs_pure:
+    baseline: pure
+    variant: updown
+    metric: rmse
+    title: '(c) Bidirectional spatial residual vs Pure SAITS'
+    enabled: true
+
+  simple_add_vs_pure:
+    baseline: pure
+    variant: simple_add
+    metric: rmse
+    title: '(d) BiSpatial + Met simple addition vs Pure SAITS'
+    enabled: true
+
+  scale_gate_vs_pure:
+    baseline: pure
+    variant: scale_gate
+    metric: rmse
+    title: '(e) BiSpatial + Met scale gate vs Pure SAITS'
+    enabled: true
+
+  # Enable these after setting the corresponding model roots above.
+  upstream_vs_pure:
+    baseline: pure
+    variant: upstream
+    metric: rmse
+    title: 'Correct upstream residual vs Pure SAITS'
+    enabled: true
+
+  downstream_vs_pure:
+    baseline: pure
+    variant: downstream
+    metric: rmse
+    title: 'Downstream/reverse residual vs Pure SAITS'
+    enabled: true
+
+# Global plot style.
+# Use a fixed color scale so heatmaps are visually comparable.
+plot:
+  cmap: 'RdYlGn'
+  vmax_abs: 35
+  decimals: 1
+  dpi: 300
+  fontsize: 11
+  annot_fontsize: 9
+  formats: ['png', 'pdf', 'svg']
+  x_label: 'Missing block length'
+  y_label: 'Water-quality indicator'
+  cbar_label: 'RMSE improvement relative to Pure SAITS (%)'

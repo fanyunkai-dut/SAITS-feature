@@ -1,0 +1,34 @@
+使用的设备: cuda
+========== 当前水质分支配置 ==========
+CONFIG_PATH: /home/fanyunkai/FYK_Saits_feature/saits_2_指标级气象/seed_configs/saits_seed42.yaml
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+OUTPUT_DIR: /home/fanyunkai/FYK_Saits_feature/saits_2_指标级气象/seed42/results
+SEQ_LEN: 512, WINDOW_STRIDE: 12, BATCH_SIZE: 4
+D_MODEL: 128, N_HEAD: 4, N_LAYERS: 2, D_FF: 256
+TARGET_NAMES: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+TIME_FEATURE_NAMES: []
+STATIC_FEATURE_NAMES: []
+METEOROLOGICAL_FEATURE_NAMES: ['P4', 'P12', 'P24', 'P72', 'Imax24', 'API72', 'T_now', 'T24_mean', 'SWD24_mean', 'Wind24_mean', 'SWD_now']
+USE_MET_BRANCH: True, MET_N_LAYERS: 1, MET_CROSS_HEADS: 4
+USE_MET_RESIDUAL_CORRECTION: True, MET_RESIDUAL_ALPHA_INIT: 0.1, MET_RESIDUAL_USE_GAP: False, MET_RESIDUAL_ZERO_INIT: True
+TRAIN_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+TEST_EVAL_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+EVAL_IN_ORIGINAL_SCALE: False
+MIN_CONTEXT_BY_LENGTH: {6: 12, 18: 24, 42: 48, 84: 72, 126: 72, 168: 72, 210: 72, 252: 72, 3: 12, 9: 24, 12: 24, 180: 72}
+=====================================
+/home/fanyunkai/FYK_Saits_feature/model/saits_2_指标级气象.py:902: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+/home/fanyunkai/FYK_Saits_feature/model/saits_2_指标级气象.py:753: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+[INFO] 使用 mask 列构造 M_orig: ['总氮_mask', '总磷_mask', '水温_mask', 'pH_mask', '溶解氧_mask']
+[INFO] data shape: (10704, 28, 47)
+[INFO] target observed ratio: 0.795234739780426
+[INFO] time_dim: 0 | static_dim: 0 | met_dim: 11
+[INFO] train dataset windows: 9624 | T=7492, S=28, stride=12
+[INFO] val dataset windows: 1947 | T=1605, S=28, stride=12
+[WARN] 训练集动态人工缺失与 persistent_workers=True 冲突，已自动关闭 persistent_workers。
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[INFO] calendar num_years: 1
+[INFO] SAITS context active: False  # False means main backbone matches pure SAITS before met residual
+[INFO] met encoder active: True, met residual active: True

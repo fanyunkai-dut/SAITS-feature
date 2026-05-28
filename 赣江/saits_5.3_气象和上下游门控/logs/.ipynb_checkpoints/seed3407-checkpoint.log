@@ -1,0 +1,38 @@
+使用的设备: cuda
+========== 当前 SAITS + 上下游 + 气象 源融合配置 =========
+CONFIG_PATH: /home/fanyunkai/FYK_Saits_feature/赣江/seed_configs/saits_seed3407.yaml
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/gangjiang/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/ganjiang/feature_names.pkl
+ADJ_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/ganjiang/ganjiang支流接邻矩阵.csv
+OUTPUT_DIR: /home/fanyunkai/FYK_Saits_feature/赣江/seed3407/results
+SEQ_LEN: 512, WINDOW_STRIDE: 12, BATCH_SIZE: 4
+D_MODEL: 128, N_HEAD: 4, N_LAYERS: 2, D_FF: 256
+TARGET_NAMES: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+USE_UPSTREAM_BRANCH: True
+USE_DOWNSTREAM_BRANCH: True
+UPSTREAM_ADJ_IS_SOURCE_TO_TARGET: False
+UPSTREAM_EXCLUDE_SELF: True
+UPSTREAM_HARD_AVAIL_MODE: same_indicator
+DOWNSTREAM_HARD_AVAIL_MODE: same_indicator
+USE_MET_BRANCH: True
+METEOROLOGICAL_FEATURE_NAMES: ['P4', 'P12', 'P24', 'P72', 'Imax24', 'API72', 'T_now', 'T24_mean', 'SWD24_mean', 'Wind24_mean', 'SWD_now']
+SOURCE_GATE_TYPE: sigmoid
+USE_SOURCE_RELIABILITY_GATE: True
+SOURCE_GATE_USE_GAP: True, SOURCE_GATE_USE_UP_AVAIL: True, SOURCE_GATE_USE_DOWN_AVAIL: True
+SOURCE_GATE_INIT_BIAS: 0.0
+TRAIN_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+TEST_EVAL_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+MIN_CONTEXT_BY_LENGTH: {6: 12, 18: 24, 42: 48, 84: 72, 126: 72, 168: 72, 210: 72, 252: 72}
+ALLOW_FALLBACK_SHORTER: False
+EVAL_IN_ORIGINAL_SCALE: False
+====================================================
+Traceback (most recent call last):
+  File "/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py", line 1534, in <module>
+    main()
+  File "/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py", line 1392, in main
+    arrays = prepare_arrays()
+  File "/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py", line 453, in prepare_arrays
+    data = np.load(DATA_PATH).astype(np.float32)
+  File "/home/fanyunkai/.conda/envs/tf_env_gpu/lib/python3.10/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/home/fanyunkai/FYK_Saits_feature/预处理数据/gangjiang/preprocessed_data.npy'

@@ -1,0 +1,33 @@
+# Spatial module interpretability analysis config for Section 4.4.2.
+# 修改 main_model.root 和 train_script 路径即可。
+
+main_model:
+  # 主模型总目录。目录下面应有 seed42/seed2024/seed3407/seed5051/results/best_model.pt
+  root: /home/fanyunkai/FYK_Saits_feature/saits_6_气象和上游调节门控
+
+  # 主模型训练代码。必须是 scale gate 版本，或者至少 forward outputs 里有：
+  # up_correction/source_scale_up/up_correction_gated/reconstruction_saits_raw/imputation_final
+  train_script: /home/fanyunkai/FYK_Saits_feature/saits_model/saits_6_气象和上游调节门控.py
+
+  seeds: [42, 2024, 3407, 5051]
+
+  # 一般不用改。脚本会按顺序寻找每个 seed 的 config。
+  config_candidates:
+    - "{root}/seed_configs/saits_upstream_met_scale_gate_seed{seed}.yaml"
+    - "{root}/seed_configs/saits_upstream_met_gate_seed{seed}.yaml"
+    - "{root}/seed{seed}/results/used_config.yaml"
+    - "{root}/seed{seed}/results/config.yaml"
+
+  checkpoint_candidates:
+    - "{root}/seed{seed}/results/best_model.pt"
+    - "{root}/seed{seed}/best_model.pt"
+
+block_lengths: [6, 18, 42, 84, 126, 168, 210, 252]
+
+# 输出目录
+output_dir: /home/fanyunkai/FYK_Saits_feature/val_5_空间模块分析
+
+# 分析时建议先用 0，避免多进程导入路径问题。速度慢再改成 2 或 4。
+analysis_num_workers: 0
+# 可选：不写则用模型 config 中的 BATCH_SIZE。
+# batch_size_override: 4

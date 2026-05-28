@@ -1,0 +1,29 @@
+[2026-05-19 07:32:43] RUN seed_configs/random_forest_seed42.yaml
+========== Benchmark data ==========
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+data shape: (10704, 28, 47)
+targets: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+target observed ratio: 0.795235
+met features: []
+split T: train=7492, val=1605, test=1607
+====================================
+[MODEL] random_forest
+[OUTPUT_DIR] /home/fanyunkai/FYK_Saits_feature/other_models/without_met/baseline_no_met_results/random_forest/seed42/results
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L6] rmse=1.048245 mae=0.837919 r2=-0.153136 count=64680
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L18] rmse=1.056602 mae=0.844183 r2=-0.151608 count=194040
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L42] rmse=1.040574 mae=0.831637 r2=-0.146748 count=452340
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L84] rmse=1.038991 mae=0.832812 r2=-0.143780 count=780780
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L126] rmse=1.016109 mae=0.810960 r2=-0.173269 count=799470
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L168] rmse=1.051811 mae=0.833361 r2=-0.230843 count=522480
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L210] rmse=0.984149 mae=0.784506 r2=-0.250966 count=347550
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-random_forest-L252] rmse=0.947252 mae=0.762151 r2=-0.335327 count=219240
+[DONE]

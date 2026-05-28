@@ -1,0 +1,135 @@
+使用的设备: cuda
+========== 当前 SAITS + 指标级上游残差配置 ==========
+CONFIG_PATH: /home/fanyunkai/FYK_Saits_feature/saits_3.2_指标级上游/seed_configs/saits_seed2024.yaml
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+ADJ_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/GAT支流接邻矩阵.csv
+OUTPUT_DIR: /home/fanyunkai/FYK_Saits_feature/saits_3.2_指标级上游/seed2024/results
+SEQ_LEN: 512, WINDOW_STRIDE: 12, BATCH_SIZE: 4
+D_MODEL: 128, N_HEAD: 4, N_LAYERS: 2, D_FF: 256
+TARGET_NAMES: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+USE_UPSTREAM_BRANCH: True
+UPSTREAM_ADJ_IS_SOURCE_TO_TARGET: False
+UPSTREAM_EXCLUDE_SELF: True
+UPSTREAM_HARD_AVAIL_MODE: same_indicator
+TRAIN_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+TEST_EVAL_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+MIN_CONTEXT_BY_LENGTH: {6: 12, 18: 24, 42: 48, 84: 72, 126: 72, 168: 72, 210: 72, 252: 72}
+ALLOW_FALLBACK_SHORTER: False
+EVAL_IN_ORIGINAL_SCALE: False
+====================================================
+[INFO] 使用 mask 列构造 M_orig: ['总氮_mask', '总磷_mask', '水温_mask', 'pH_mask', '溶解氧_mask']
+[INFO] data shape: (10704, 28, 47)
+[INFO] target observed ratio: 0.795234739780426
+[INFO] upstream count summary: min/mean/max = 0 0.9642857142857143 4
+[INFO] stations without upstream: 13/28
+[INFO] train dataset windows: 9624 | T=7492, S=28, stride=12
+[INFO] val dataset windows: 1947 | T=1605, S=28, stride=12
+[WARN] 训练集动态人工缺失与 persistent_workers=True 冲突，已自动关闭 persistent_workers。
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:629: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:651: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+Epoch 001 | train loss 0.321726 rmse 0.567209 r2 0.658013 nse 0.658013 | val loss 0.319973 rmse 0.565662 r2 0.664373 nse 0.664373 | art_count train/val 1474110/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 1, val_rmse=0.565662
+Epoch 002 | train loss 0.262619 rmse 0.512463 r2 0.715360 nse 0.715360 | val loss 0.298772 rmse 0.546601 r2 0.686611 nse 0.686611 | art_count train/val 1465530/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 2, val_rmse=0.546601
+Epoch 003 | train loss 0.248709 rmse 0.498707 r2 0.729666 nse 0.729666 | val loss 0.313494 rmse 0.559906 r2 0.671169 nse 0.671169 | art_count train/val 1487910/278400 | lr 1.00e-03
+Epoch 004 | train loss 0.242307 rmse 0.492247 r2 0.740344 nse 0.740344 | val loss 0.286477 rmse 0.535235 r2 0.699508 nse 0.699508 | art_count train/val 1450230/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 4, val_rmse=0.535235
+Epoch 005 | train loss 0.231190 rmse 0.480823 r2 0.748091 nse 0.748091 | val loss 0.285763 rmse 0.534568 r2 0.700257 nse 0.700257 | art_count train/val 1494060/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 5, val_rmse=0.534568
+Epoch 006 | train loss 0.230057 rmse 0.479642 r2 0.748180 nse 0.748180 | val loss 0.273065 rmse 0.522556 r2 0.713576 nse 0.713576 | art_count train/val 1474710/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 6, val_rmse=0.522556
+Epoch 007 | train loss 0.219996 rmse 0.469037 r2 0.759972 nse 0.759972 | val loss 0.288844 rmse 0.537442 r2 0.697025 nse 0.697025 | art_count train/val 1454850/278400 | lr 1.00e-03
+Epoch 008 | train loss 0.215986 rmse 0.464743 r2 0.766980 nse 0.766980 | val loss 0.266209 rmse 0.515954 r2 0.720768 nse 0.720768 | art_count train/val 1458450/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 8, val_rmse=0.515954
+Epoch 009 | train loss 0.213874 rmse 0.462465 r2 0.764530 nse 0.764530 | val loss 0.271453 rmse 0.521011 r2 0.715267 nse 0.715267 | art_count train/val 1468950/278400 | lr 1.00e-03
+Epoch 010 | train loss 0.205010 rmse 0.452780 r2 0.774231 nse 0.774231 | val loss 0.261717 rmse 0.511583 r2 0.725479 nse 0.725479 | art_count train/val 1440900/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 10, val_rmse=0.511583
+Epoch 011 | train loss 0.207886 rmse 0.455945 r2 0.775885 nse 0.775885 | val loss 0.268228 rmse 0.517907 r2 0.718650 nse 0.718650 | art_count train/val 1494900/278400 | lr 1.00e-03
+Epoch 012 | train loss 0.207238 rmse 0.455234 r2 0.777084 nse 0.777084 | val loss 0.258039 rmse 0.507976 r2 0.729337 nse 0.729337 | art_count train/val 1507260/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 12, val_rmse=0.507976
+Epoch 013 | train loss 0.202613 rmse 0.450125 r2 0.780230 nse 0.780230 | val loss 0.257137 rmse 0.507086 r2 0.730284 nse 0.730284 | art_count train/val 1492230/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 13, val_rmse=0.507086
+Epoch 014 | train loss 0.204409 rmse 0.452116 r2 0.779477 nse 0.779477 | val loss 0.264012 rmse 0.513821 r2 0.723072 nse 0.723072 | art_count train/val 1494960/278400 | lr 1.00e-03
+Epoch 015 | train loss 0.201049 rmse 0.448385 r2 0.783150 nse 0.783150 | val loss 0.251176 rmse 0.501175 r2 0.736536 nse 0.736536 | art_count train/val 1455120/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 15, val_rmse=0.501175
+Epoch 016 | train loss 0.201190 rmse 0.448542 r2 0.784232 nse 0.784232 | val loss 0.255401 rmse 0.505372 r2 0.732105 nse 0.732105 | art_count train/val 1503060/278400 | lr 1.00e-03
+Epoch 017 | train loss 0.195266 rmse 0.441889 r2 0.787449 nse 0.787449 | val loss 0.261132 rmse 0.511010 r2 0.726093 nse 0.726093 | art_count train/val 1482810/278400 | lr 1.00e-03
+Epoch 018 | train loss 0.199304 rmse 0.446435 r2 0.782713 nse 0.782713 | val loss 0.251306 rmse 0.501305 r2 0.736399 nse 0.736399 | art_count train/val 1496970/278400 | lr 1.00e-03
+Epoch 019 | train loss 0.195007 rmse 0.441596 r2 0.787068 nse 0.787068 | val loss 0.257991 rmse 0.507928 r2 0.729388 nse 0.729388 | art_count train/val 1465380/278400 | lr 5.00e-04
+Epoch 020 | train loss 0.181016 rmse 0.425459 r2 0.806177 nse 0.806177 | val loss 0.250221 rmse 0.500221 r2 0.737537 nse 0.737537 | art_count train/val 1493400/278400 | lr 5.00e-04
+[INFO] saved best_model.pt at epoch 20, val_rmse=0.500221
+Epoch 021 | train loss 0.181625 rmse 0.426175 r2 0.804790 nse 0.804790 | val loss 0.253107 rmse 0.503098 r2 0.734510 nse 0.734510 | art_count train/val 1471890/278400 | lr 5.00e-04
+Epoch 022 | train loss 0.177220 rmse 0.420975 r2 0.804205 nse 0.804205 | val loss 0.254591 rmse 0.504570 r2 0.732954 nse 0.732954 | art_count train/val 1474290/278400 | lr 5.00e-04
+Epoch 023 | train loss 0.175757 rmse 0.419234 r2 0.806082 nse 0.806082 | val loss 0.242793 rmse 0.492740 r2 0.745329 nse 0.745329 | art_count train/val 1485900/278400 | lr 5.00e-04
+[INFO] saved best_model.pt at epoch 23, val_rmse=0.492740
+Epoch 024 | train loss 0.175052 rmse 0.418392 r2 0.808883 nse 0.808883 | val loss 0.252364 rmse 0.502358 r2 0.735290 nse 0.735290 | art_count train/val 1481820/278400 | lr 5.00e-04
+Epoch 025 | train loss 0.173437 rmse 0.416457 r2 0.811428 nse 0.811428 | val loss 0.245399 rmse 0.495378 r2 0.742595 nse 0.742595 | art_count train/val 1469040/278400 | lr 5.00e-04
+Epoch 026 | train loss 0.173497 rmse 0.416530 r2 0.810911 nse 0.810911 | val loss 0.246942 rmse 0.496932 r2 0.740977 nse 0.740977 | art_count train/val 1479360/278400 | lr 5.00e-04
+Epoch 027 | train loss 0.170313 rmse 0.412690 r2 0.816190 nse 0.816190 | val loss 0.240749 rmse 0.490662 r2 0.747473 nse 0.747473 | art_count train/val 1441740/278400 | lr 5.00e-04
+[INFO] saved best_model.pt at epoch 27, val_rmse=0.490662
+Epoch 028 | train loss 0.169357 rmse 0.411530 r2 0.816918 nse 0.816918 | val loss 0.252978 rmse 0.502969 r2 0.734646 nse 0.734646 | art_count train/val 1450650/278400 | lr 5.00e-04
+Epoch 029 | train loss 0.169898 rmse 0.412187 r2 0.814835 nse 0.814835 | val loss 0.256066 rmse 0.506030 r2 0.731406 nse 0.731406 | art_count train/val 1471140/278400 | lr 5.00e-04
+Epoch 030 | train loss 0.171908 rmse 0.414618 r2 0.814246 nse 0.814246 | val loss 0.252169 rmse 0.502164 r2 0.735494 nse 0.735494 | art_count train/val 1494330/278400 | lr 5.00e-04
+Epoch 031 | train loss 0.172599 rmse 0.415450 r2 0.813834 nse 0.813834 | val loss 0.259276 rmse 0.509191 r2 0.728040 nse 0.728040 | art_count train/val 1440570/278400 | lr 2.50e-04
+Epoch 032 | train loss 0.160879 rmse 0.401098 r2 0.825493 nse 0.825493 | val loss 0.251137 rmse 0.501136 r2 0.736577 nse 0.736577 | art_count train/val 1484640/278400 | lr 2.50e-04
+Epoch 033 | train loss 0.159099 rmse 0.398873 r2 0.828662 nse 0.828662 | val loss 0.246353 rmse 0.496340 r2 0.741594 nse 0.741594 | art_count train/val 1471620/278400 | lr 2.50e-04
+Epoch 034 | train loss 0.160949 rmse 0.401185 r2 0.826795 nse 0.826795 | val loss 0.244828 rmse 0.494801 r2 0.743194 nse 0.743194 | art_count train/val 1468470/278400 | lr 2.50e-04
+Epoch 035 | train loss 0.160201 rmse 0.400251 r2 0.829063 nse 0.829063 | val loss 0.251112 rmse 0.501111 r2 0.736603 nse 0.736603 | art_count train/val 1472370/278400 | lr 1.25e-04
+Epoch 036 | train loss 0.148674 rmse 0.385582 r2 0.836703 nse 0.836703 | val loss 0.243611 rmse 0.493569 r2 0.744471 nse 0.744471 | art_count train/val 1479180/278400 | lr 1.25e-04
+Epoch 037 | train loss 0.149094 rmse 0.386127 r2 0.838070 nse 0.838070 | val loss 0.249364 rmse 0.499364 r2 0.738436 nse 0.738436 | art_count train/val 1486770/278400 | lr 1.25e-04
+[INFO] early stopping at epoch 37. best_epoch=27, best_rmse=0.490662
+[TEST] loss 0.220189 | mae 0.292233 | rmse 0.469243 | r2 0.747337 | nse 0.747337 | art_count 446400
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 24635 (\N{CJK UNIFIED IDEOGRAPH-603B}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 27694 (\N{CJK UNIFIED IDEOGRAPH-6C2E}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 24635 (\N{CJK UNIFIED IDEOGRAPH-603B}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 27694 (\N{CJK UNIFIED IDEOGRAPH-6C2E}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 30967 (\N{CJK UNIFIED IDEOGRAPH-78F7}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 30967 (\N{CJK UNIFIED IDEOGRAPH-78F7}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 27700 (\N{CJK UNIFIED IDEOGRAPH-6C34}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 28201 (\N{CJK UNIFIED IDEOGRAPH-6E29}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 27700 (\N{CJK UNIFIED IDEOGRAPH-6C34}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 28201 (\N{CJK UNIFIED IDEOGRAPH-6E29}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 28342 (\N{CJK UNIFIED IDEOGRAPH-6EB6}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:950: UserWarning: Glyph 27687 (\N{CJK UNIFIED IDEOGRAPH-6C27}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 28342 (\N{CJK UNIFIED IDEOGRAPH-6EB6}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_3.2_指标级上游.py:951: UserWarning: Glyph 27687 (\N{CJK UNIFIED IDEOGRAPH-6C27}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L6] loss 0.111922 | mae 0.183243 | rmse 0.334547 | r2 0.884234 | nse 0.884234 | count 64680
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L18] loss 0.133268 | mae 0.206782 | rmse 0.365058 | r2 0.860861 | nse 0.860861 | count 194040
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L42] loss 0.171109 | mae 0.247768 | rmse 0.413654 | r2 0.819639 | nse 0.819639 | count 452340
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L84] loss 0.209763 | mae 0.284293 | rmse 0.457999 | r2 0.776924 | nse 0.776924 | count 780780
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L126] loss 0.232726 | mae 0.311362 | rmse 0.482417 | r2 0.735980 | nse 0.735980 | count 799470
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L168] loss 0.281246 | mae 0.335381 | rmse 0.530327 | r2 0.685408 | nse 0.685408 | count 522480
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L210] loss 0.267468 | mae 0.336644 | rmse 0.517173 | r2 0.653171 | nse 0.653171 | count 347550
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L252] loss 0.248044 | mae 0.325053 | rmse 0.498040 | r2 0.633717 | nse 0.633717 | count 219240
+[DONE] best_epoch: 27 best_val_rmse: 0.4906621172436419
+[DONE] output_dir: /home/fanyunkai/FYK_Saits_feature/saits_3.2_指标级上游/seed2024/results

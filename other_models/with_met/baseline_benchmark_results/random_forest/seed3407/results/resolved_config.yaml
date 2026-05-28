@@ -1,0 +1,117 @@
+MODEL_NAME: random_forest
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+ADJ_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/GAT支流接邻矩阵.csv
+OUTPUT_DIR: /home/fanyunkai/FYK_Saits_feature/other_models/baseline_benchmark_results/random_forest/seed3407/results
+SEQ_LEN: 512
+WINDOW_STRIDE: 12
+BATCH_SIZE: 8
+D_MODEL: 128
+HIDDEN_DIM: 128
+N_HEAD: 4
+N_LAYERS: 2
+D_FF: 256
+DROPOUT: 0.1
+LEARNING_RATE: 0.001
+WEIGHT_DECAY: 0.0001
+PATIENCE: 10
+MAX_EPOCHS: 100
+GRAD_CLIP: 1.0
+TRAIN_RATIO: 0.7
+VAL_RATIO: 0.15
+TEST_RATIO: 0.15
+SEED: 3407
+NUM_WORKERS: 0
+PERSISTENT_WORKERS: false
+MASK_SUFFIX: _mask
+DT_SUFFIX: _dt
+target_names:
+- 总氮
+- 总磷
+- 水温
+- pH
+- 溶解氧
+target_units:
+  总氮: mg/L
+  总磷: mg/L
+  水温: ℃
+  pH: ''
+  溶解氧: mg/L
+USE_MET_FEATURES: true
+USE_TIME_FEATURES: false
+meteorological_feature_names:
+- P4
+- P12
+- P24
+- P72
+- Imax24
+- API72
+- T_now
+- T24_mean
+- SWD24_mean
+- Wind24_mean
+- SWD_now
+time_feature_names: []
+static_feature_names: []
+block_masking:
+  mask_mode: all_targets
+  train_block_lengths:
+  - 6
+  - 18
+  - 42
+  - 84
+  - 126
+  - 168
+  - 210
+  - 252
+  train_num_blocks_per_sample: 1
+  train_block_seed: 42
+  val_block_lengths:
+  - 6
+  - 18
+  - 42
+  - 84
+  - 126
+  - 168
+  - 210
+  - 252
+  val_num_blocks_per_sample: 1
+  val_block_seed: 202
+  test_block_lengths:
+  - 6
+  - 18
+  - 42
+  - 84
+  - 126
+  - 168
+  - 210
+  - 252
+  test_num_blocks_per_sample: 1
+  test_block_seed: 303
+  min_window_observed_ratio: 0.8
+  min_context_by_length:
+    6: 12
+    18: 24
+    42: 48
+    84: 72
+    126: 72
+    168: 72
+    210: 72
+    252: 72
+  allow_fallback_shorter: false
+TEST_EVAL_BLOCK_LENGTHS:
+- 6
+- 18
+- 42
+- 84
+- 126
+- 168
+- 210
+- 252
+TEST_EVAL_BLOCK_SEED: 5051
+MAX_SCATTER_POINTS_PER_TARGET: 20000
+EVAL_IN_ORIGINAL_SCALE: false
+RF_N_ESTIMATORS: 200
+RF_MAX_DEPTH: null
+RF_MIN_SAMPLES_LEAF: 2
+RF_N_JOBS: -1

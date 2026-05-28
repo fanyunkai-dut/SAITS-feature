@@ -1,0 +1,127 @@
+使用的设备: cuda
+========== 当前 SAITS + 上下游 + 气象 源融合配置 =========
+CONFIG_PATH: /home/fanyunkai/FYK_Saits_feature/saits_5.3_气象和上下游门控/seed_configs/saits_seed42.yaml
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+ADJ_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/GAT支流接邻矩阵.csv
+OUTPUT_DIR: /home/fanyunkai/FYK_Saits_feature/saits_5.3_气象和上下游门控/seed42/results
+SEQ_LEN: 512, WINDOW_STRIDE: 12, BATCH_SIZE: 4
+D_MODEL: 128, N_HEAD: 4, N_LAYERS: 2, D_FF: 256
+TARGET_NAMES: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+USE_UPSTREAM_BRANCH: True
+USE_DOWNSTREAM_BRANCH: True
+UPSTREAM_ADJ_IS_SOURCE_TO_TARGET: False
+UPSTREAM_EXCLUDE_SELF: True
+UPSTREAM_HARD_AVAIL_MODE: same_indicator
+DOWNSTREAM_HARD_AVAIL_MODE: same_indicator
+USE_MET_BRANCH: True
+METEOROLOGICAL_FEATURE_NAMES: ['P4', 'P12', 'P24', 'P72', 'Imax24', 'API72', 'T_now', 'T24_mean', 'SWD24_mean', 'Wind24_mean', 'SWD_now']
+SOURCE_GATE_TYPE: sigmoid
+USE_SOURCE_RELIABILITY_GATE: True
+SOURCE_GATE_USE_GAP: True, SOURCE_GATE_USE_UP_AVAIL: True, SOURCE_GATE_USE_DOWN_AVAIL: True
+SOURCE_GATE_INIT_BIAS: 0.0
+TRAIN_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+TEST_EVAL_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+MIN_CONTEXT_BY_LENGTH: {6: 12, 18: 24, 42: 48, 84: 72, 126: 72, 168: 72, 210: 72, 252: 72}
+ALLOW_FALLBACK_SHORTER: False
+EVAL_IN_ORIGINAL_SCALE: False
+====================================================
+[INFO] 使用 mask 列构造 M_orig: ['总氮_mask', '总磷_mask', '水温_mask', 'pH_mask', '溶解氧_mask']
+[INFO] data shape: (10704, 28, 47)
+[INFO] target observed ratio: 0.795234739780426
+[INFO] met_dim: 11
+[INFO] upstream count summary: min/mean/max = 0 0.9642857142857143 4
+[INFO] downstream count summary: min/mean/max = 0 0.9642857142857143 1
+[INFO] stations without upstream: 13/28
+[INFO] stations without downstream: 1/28
+[INFO] train dataset windows: 9624 | T=7492, S=28, stride=12
+[INFO] val dataset windows: 1947 | T=1605, S=28, stride=12
+[WARN] 训练集动态人工缺失与 persistent_workers=True 冲突，已自动关闭 persistent_workers。
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:783: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:805: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+Epoch 001 | train loss 0.293666 rmse 0.541909 r2 0.681061 nse 0.681061 | val loss 0.294119 rmse 0.542327 r2 0.691492 nse 0.691492 | art_count train/val 1483770/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 1, val_rmse=0.542327
+Epoch 002 | train loss 0.238906 rmse 0.488780 r2 0.740164 nse 0.740164 | val loss 0.252849 rmse 0.502841 r2 0.734781 nse 0.734781 | art_count train/val 1489830/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 2, val_rmse=0.502841
+Epoch 003 | train loss 0.228944 rmse 0.478481 r2 0.753339 nse 0.753339 | val loss 0.269381 rmse 0.519019 r2 0.717440 nse 0.717440 | art_count train/val 1488750/278400 | lr 1.00e-03
+Epoch 004 | train loss 0.212648 rmse 0.461138 r2 0.771395 nse 0.771395 | val loss 0.262762 rmse 0.512603 r2 0.724383 nse 0.724383 | art_count train/val 1517040/278400 | lr 1.00e-03
+Epoch 005 | train loss 0.202184 rmse 0.449648 r2 0.781290 nse 0.781290 | val loss 0.251800 rmse 0.501797 r2 0.735881 nse 0.735881 | art_count train/val 1481640/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 5, val_rmse=0.501797
+Epoch 006 | train loss 0.196989 rmse 0.443834 r2 0.789317 nse 0.789317 | val loss 0.243352 rmse 0.493307 r2 0.744743 nse 0.744743 | art_count train/val 1473960/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 6, val_rmse=0.493307
+Epoch 007 | train loss 0.192756 rmse 0.439040 r2 0.792368 nse 0.792368 | val loss 0.242736 rmse 0.492683 r2 0.745388 nse 0.745388 | art_count train/val 1479750/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 7, val_rmse=0.492683
+Epoch 008 | train loss 0.186199 rmse 0.431507 r2 0.796761 nse 0.796761 | val loss 0.245825 rmse 0.495808 r2 0.742148 nse 0.742148 | art_count train/val 1440090/278400 | lr 1.00e-03
+Epoch 009 | train loss 0.182201 rmse 0.426850 r2 0.803810 nse 0.803810 | val loss 0.217200 rmse 0.466047 r2 0.772174 nse 0.772174 | art_count train/val 1475760/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 9, val_rmse=0.466047
+Epoch 010 | train loss 0.172777 rmse 0.415664 r2 0.809883 nse 0.809883 | val loss 0.236544 rmse 0.486358 r2 0.751884 nse 0.751884 | art_count train/val 1461960/278400 | lr 1.00e-03
+Epoch 011 | train loss 0.172642 rmse 0.415503 r2 0.813711 nse 0.813711 | val loss 0.242916 rmse 0.492865 r2 0.745200 nse 0.745200 | art_count train/val 1500000/278400 | lr 1.00e-03
+Epoch 012 | train loss 0.163173 rmse 0.403946 r2 0.822755 nse 0.822755 | val loss 0.223305 rmse 0.472552 r2 0.765770 nse 0.765770 | art_count train/val 1475790/278400 | lr 1.00e-03
+Epoch 013 | train loss 0.170871 rmse 0.413366 r2 0.817722 nse 0.817722 | val loss 0.219182 rmse 0.468169 r2 0.770095 nse 0.770095 | art_count train/val 1475490/278400 | lr 5.00e-04
+Epoch 014 | train loss 0.153787 rmse 0.392157 r2 0.833165 nse 0.833165 | val loss 0.214759 rmse 0.463421 r2 0.774735 nse 0.774735 | art_count train/val 1475160/278400 | lr 5.00e-04
+[INFO] saved best_model.pt at epoch 14, val_rmse=0.463421
+Epoch 015 | train loss 0.141625 rmse 0.376331 r2 0.845081 nse 0.845081 | val loss 0.230483 rmse 0.480086 r2 0.758242 nse 0.758242 | art_count train/val 1441110/278400 | lr 5.00e-04
+Epoch 016 | train loss 0.142612 rmse 0.377640 r2 0.844317 nse 0.844317 | val loss 0.218692 rmse 0.467645 r2 0.770610 nse 0.770610 | art_count train/val 1510620/278400 | lr 5.00e-04
+Epoch 017 | train loss 0.138914 rmse 0.372712 r2 0.853017 nse 0.853017 | val loss 0.217676 rmse 0.466558 r2 0.771675 nse 0.771675 | art_count train/val 1474770/278400 | lr 5.00e-04
+Epoch 018 | train loss 0.137841 rmse 0.371269 r2 0.852540 nse 0.852540 | val loss 0.218215 rmse 0.467135 r2 0.771109 nse 0.771109 | art_count train/val 1465770/278400 | lr 2.50e-04
+Epoch 019 | train loss 0.130144 rmse 0.360754 r2 0.860447 nse 0.860447 | val loss 0.225679 rmse 0.475057 r2 0.763280 nse 0.763280 | art_count train/val 1470300/278400 | lr 2.50e-04
+Epoch 020 | train loss 0.122471 rmse 0.349958 r2 0.867343 nse 0.867343 | val loss 0.218116 rmse 0.467029 r2 0.771213 nse 0.771213 | art_count train/val 1469880/278400 | lr 2.50e-04
+Epoch 021 | train loss 0.125110 rmse 0.353709 r2 0.865593 nse 0.865593 | val loss 0.226151 rmse 0.475553 r2 0.762786 nse 0.762786 | art_count train/val 1482120/278400 | lr 2.50e-04
+Epoch 022 | train loss 0.122330 rmse 0.349757 r2 0.869740 nse 0.869740 | val loss 0.217172 rmse 0.466017 r2 0.772204 nse 0.772204 | art_count train/val 1447560/278400 | lr 1.25e-04
+Epoch 023 | train loss 0.119034 rmse 0.345013 r2 0.871258 nse 0.871258 | val loss 0.216572 rmse 0.465373 r2 0.772833 nse 0.772833 | art_count train/val 1497180/278400 | lr 1.25e-04
+Epoch 024 | train loss 0.116518 rmse 0.341347 r2 0.874513 nse 0.874513 | val loss 0.221611 rmse 0.470755 r2 0.767548 nse 0.767548 | art_count train/val 1483320/278400 | lr 1.25e-04
+[INFO] early stopping at epoch 24. best_epoch=14, best_rmse=0.463421
+[TEST] loss 0.192736 | mae 0.271306 | rmse 0.439018 | r2 0.778838 | nse 0.778838 | art_count 446400
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 24635 (\N{CJK UNIFIED IDEOGRAPH-603B}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 27694 (\N{CJK UNIFIED IDEOGRAPH-6C2E}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 24635 (\N{CJK UNIFIED IDEOGRAPH-603B}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 27694 (\N{CJK UNIFIED IDEOGRAPH-6C2E}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 30967 (\N{CJK UNIFIED IDEOGRAPH-78F7}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 30967 (\N{CJK UNIFIED IDEOGRAPH-78F7}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 27700 (\N{CJK UNIFIED IDEOGRAPH-6C34}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 28201 (\N{CJK UNIFIED IDEOGRAPH-6E29}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 27700 (\N{CJK UNIFIED IDEOGRAPH-6C34}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 28201 (\N{CJK UNIFIED IDEOGRAPH-6E29}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 28342 (\N{CJK UNIFIED IDEOGRAPH-6EB6}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1345: UserWarning: Glyph 27687 (\N{CJK UNIFIED IDEOGRAPH-6C27}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 28342 (\N{CJK UNIFIED IDEOGRAPH-6EB6}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 35299 (\N{CJK UNIFIED IDEOGRAPH-89E3}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+/home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py:1346: UserWarning: Glyph 27687 (\N{CJK UNIFIED IDEOGRAPH-6C27}) missing from font(s) DejaVu Sans.
+  plt.savefig(plot_dir / f"{prefix}_{safe_filename(name)}.png", dpi=200)
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L6] loss 0.123057 | mae 0.189464 | rmse 0.350794 | r2 0.872717 | nse 0.872717 | count 64680
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L18] loss 0.135227 | mae 0.204403 | rmse 0.367733 | r2 0.858814 | nse 0.858814 | count 194040
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L42] loss 0.159496 | mae 0.235796 | rmse 0.399369 | r2 0.831881 | nse 0.831881 | count 452340
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L84] loss 0.192825 | mae 0.271541 | rmse 0.439119 | r2 0.794936 | nse 0.794936 | count 780780
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L126] loss 0.203925 | mae 0.289265 | rmse 0.451581 | r2 0.768654 | nse 0.768654 | count 799470
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L168] loss 0.238933 | mae 0.304974 | rmse 0.488808 | r2 0.732737 | nse 0.732737 | count 522480
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L210] loss 0.221383 | mae 0.298304 | rmse 0.470514 | r2 0.712930 | nse 0.712930 | count 347550
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-L252] loss 0.197309 | mae 0.280435 | rmse 0.444195 | r2 0.708636 | nse 0.708636 | count 219240
+[DONE] best_epoch: 14 best_val_rmse: 0.4634207936414001
+[DONE] output_dir: /home/fanyunkai/FYK_Saits_feature/saits_5.3_气象和上下游门控/seed42/results

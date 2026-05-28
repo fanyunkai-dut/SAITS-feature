@@ -1,0 +1,51 @@
+使用的设备: cuda
+========== 当前 SAITS + 上游 + 气象 指标级残差配置 =========
+CONFIG_PATH: /home/fanyunkai/FYK_Saits_feature/saits_6_气象和上游调节门控/seed_configs/saits_seed42.yaml
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+ADJ_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/GAT支流接邻矩阵.csv
+OUTPUT_DIR: /home/fanyunkai/FYK_Saits_feature/saits_6_气象和上游调节门控/seed42/results
+SEQ_LEN: 512, WINDOW_STRIDE: 12, BATCH_SIZE: 4
+D_MODEL: 128, N_HEAD: 4, N_LAYERS: 2, D_FF: 256
+TARGET_NAMES: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+USE_UPSTREAM_BRANCH: True
+UPSTREAM_ADJ_IS_SOURCE_TO_TARGET: True
+UPSTREAM_EXCLUDE_SELF: True
+UPSTREAM_HARD_AVAIL_MODE: same_indicator
+USE_MET_BRANCH: True
+METEOROLOGICAL_FEATURE_NAMES: ['P4', 'P12', 'P24', 'P72', 'Imax24', 'API72', 'T_now', 'T24_mean', 'SWD24_mean', 'Wind24_mean', 'SWD_now']
+USE_SOURCE_RELIABILITY_GATE: True
+SOURCE_GATE_USE_GAP: True, SOURCE_GATE_USE_UP_AVAIL: True
+SOURCE_GATE_INIT_BIAS: 0.0
+TRAIN_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+TEST_EVAL_BLOCK_LENGTHS: [6, 18, 42, 84, 126, 168, 210, 252]
+MIN_CONTEXT_BY_LENGTH: {6: 12, 18: 24, 42: 48, 84: 72, 126: 72, 168: 72, 210: 72, 252: 72}
+ALLOW_FALLBACK_SHORTER: False
+EVAL_IN_ORIGINAL_SCALE: False
+====================================================
+[INFO] 使用 mask 列构造 M_orig: ['总氮_mask', '总磷_mask', '水温_mask', 'pH_mask', '溶解氧_mask']
+[INFO] data shape: (10704, 28, 47)
+[INFO] target observed ratio: 0.795234739780426
+[INFO] met_dim: 11
+[INFO] upstream count summary: min/mean/max = 0 0.9642857142857143 1
+[INFO] stations without upstream: 1/28
+[INFO] train dataset windows: 9624 | T=7492, S=28, stride=12
+[INFO] val dataset windows: 1947 | T=1605, S=28, stride=12
+[WARN] 训练集动态人工缺失与 persistent_workers=True 冲突，已自动关闭 persistent_workers。
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+/home/fanyunkai/FYK_Saits_feature/model/saits_6_气象和上游调节门控.py:730: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+/home/fanyunkai/FYK_Saits_feature/model/saits_6_气象和上游调节门控.py:752: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=n_layers)
+Epoch 001 | train loss 0.304676 rmse 0.551975 r2 0.669103 nse 0.669103 | val loss 0.267598 rmse 0.517299 r2 0.719310 nse 0.719310 | art_count train/val 1483770/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 1, val_rmse=0.517299
+Epoch 002 | train loss 0.246584 rmse 0.496572 r2 0.731814 nse 0.731814 | val loss 0.256532 rmse 0.506490 r2 0.730918 nse 0.730918 | art_count train/val 1489830/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 2, val_rmse=0.506490
+Epoch 003 | train loss 0.233922 rmse 0.483654 r2 0.747976 nse 0.747976 | val loss 0.268691 rmse 0.518354 r2 0.718164 nse 0.718164 | art_count train/val 1488750/278400 | lr 1.00e-03
+Epoch 004 | train loss 0.218623 rmse 0.467571 r2 0.764972 nse 0.764972 | val loss 0.294838 rmse 0.542990 r2 0.690738 nse 0.690738 | art_count train/val 1517040/278400 | lr 1.00e-03
+Epoch 005 | train loss 0.211016 rmse 0.459365 r2 0.771735 nse 0.771735 | val loss 0.244419 rmse 0.494387 r2 0.743624 nse 0.743624 | art_count train/val 1481640/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 5, val_rmse=0.494387
+Epoch 006 | train loss 0.206801 rmse 0.454754 r2 0.778823 nse 0.778823 | val loss 0.244288 rmse 0.494255 r2 0.743761 nse 0.743761 | art_count train/val 1473960/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 6, val_rmse=0.494255
+Epoch 007 | train loss 0.202945 rmse 0.450495 r2 0.781393 nse 0.781393 | val loss 0.237487 rmse 0.487327 r2 0.750894 nse 0.750894 | art_count train/val 1479750/278400 | lr 1.00e-03
+[INFO] saved best_model.pt at epoch 7, val_rmse=0.487327

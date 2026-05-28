@@ -1,0 +1,38 @@
+# Spatial-module analysis config for the latest main model:
+# SAITS + upstream + downstream + meteorology + sigmoid source gate.
+
+main_model:
+  root: /home/fanyunkai/FYK_Saits_feature/saits_5.3_气象和上下游门控
+  train_script: /home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py
+  seeds: [42, 2024, 3407, 5051]
+
+  # Adjust these if your generated seed-config names are different.
+  config_candidates:
+    - "{root}/seed_configs/saits_seed{seed}.yaml"
+    - "{root}/seed{seed}/results/used_config.yaml"
+    - "{root}/seed{seed}/results/config.yaml"
+    - "{root}/seed{seed}/config.yaml"
+
+  checkpoint_candidates:
+    - "{root}/seed{seed}/results/best_model.pt"
+    - "{root}/seed{seed}/best_model.pt"
+
+# If arrays.adj is not exposed by the training script, this path is used.
+adj_path: /home/fanyunkai/FYK_Saits_feature/预处理数据/GAT支流接邻矩阵.csv
+
+# Confirmed convention from your matrix:
+# A[target, upstream] = 1. Example: row 3 col 2 = 1 means station 2 is upstream of station 3.
+adjacency_convention: target_upstream
+
+block_lengths: [6, 18, 42, 84, 126, 168, 210, 252]
+
+output_dir: /home/fanyunkai/FYK_Saits_feature/val_5_最新空间模块分析
+analysis_num_workers: 0
+batch_size_override: 4
+
+availability_bins:
+  - ["0", -0.000000000001, 0.000000000001]
+  - ["(0,0.25]", 0.000000000001, 0.25]
+  - ["(0.25,0.50]", 0.25, 0.50]
+  - ["(0.50,0.75]", 0.50, 0.75]
+  - ["(0.75,1.00]", 0.75, 1.0000001]

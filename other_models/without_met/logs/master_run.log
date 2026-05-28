@@ -1,0 +1,64 @@
+[2026-05-18 10:55:05] RUN seed_configs/brits_seed2024.yaml
+seed_configs/brits_seed2024.yaml,brits,2024,done,2026-05-18 10:55:05,2026-05-18 15:03:22,0
+[2026-05-18 15:03:22] RUN seed_configs/brits_seed3407.yaml
+seed_configs/brits_seed3407.yaml,brits,3407,done,2026-05-18 15:03:22,2026-05-18 19:25:39,0
+[2026-05-18 19:25:39] RUN seed_configs/brits_seed42.yaml
+seed_configs/brits_seed42.yaml,brits,42,done,2026-05-18 19:25:39,2026-05-18 22:04:51,0
+[2026-05-18 22:04:51] RUN seed_configs/brits_seed5051.yaml
+seed_configs/brits_seed5051.yaml,brits,5051,done,2026-05-18 22:04:51,2026-05-19 00:30:13,0
+[2026-05-19 00:30:13] RUN seed_configs/gain_seed2024.yaml
+seed_configs/gain_seed2024.yaml,gain,2024,done,2026-05-19 00:30:13,2026-05-19 00:49:33,0
+[2026-05-19 00:49:33] RUN seed_configs/gain_seed3407.yaml
+seed_configs/gain_seed3407.yaml,gain,3407,done,2026-05-19 00:49:33,2026-05-19 01:13:08,0
+[2026-05-19 01:13:08] RUN seed_configs/gain_seed42.yaml
+seed_configs/gain_seed42.yaml,gain,42,done,2026-05-19 01:13:08,2026-05-19 01:37:40,0
+[2026-05-19 01:37:40] RUN seed_configs/gain_seed5051.yaml
+seed_configs/gain_seed5051.yaml,gain,5051,done,2026-05-19 01:37:40,2026-05-19 02:07:47,0
+[2026-05-19 02:07:47] RUN seed_configs/grin_seed2024.yaml
+seed_configs/grin_seed2024.yaml,grin,2024,done,2026-05-19 02:07:47,2026-05-19 02:30:29,0
+[2026-05-19 02:30:29] RUN seed_configs/grin_seed3407.yaml
+seed_configs/grin_seed3407.yaml,grin,3407,done,2026-05-19 02:30:29,2026-05-19 02:56:19,0
+[2026-05-19 02:56:19] RUN seed_configs/grin_seed42.yaml
+seed_configs/grin_seed42.yaml,grin,42,done,2026-05-19 02:56:19,2026-05-19 03:16:11,0
+[2026-05-19 03:16:11] RUN seed_configs/grin_seed5051.yaml
+seed_configs/grin_seed5051.yaml,grin,5051,done,2026-05-19 03:16:11,2026-05-19 03:35:21,0
+[2026-05-19 03:35:21] RUN seed_configs/lstm_seed2024.yaml
+seed_configs/lstm_seed2024.yaml,lstm,2024,done,2026-05-19 03:35:21,2026-05-19 04:26:17,0
+[2026-05-19 04:26:17] RUN seed_configs/lstm_seed3407.yaml
+seed_configs/lstm_seed3407.yaml,lstm,3407,done,2026-05-19 04:26:17,2026-05-19 04:50:42,0
+[2026-05-19 04:50:42] RUN seed_configs/lstm_seed42.yaml
+seed_configs/lstm_seed42.yaml,lstm,42,done,2026-05-19 04:50:42,2026-05-19 05:11:08,0
+[2026-05-19 05:11:08] RUN seed_configs/lstm_seed5051.yaml
+seed_configs/lstm_seed5051.yaml,lstm,5051,done,2026-05-19 05:11:08,2026-05-19 06:18:07,0
+[2026-05-19 06:18:07] RUN seed_configs/mice_seed2024.yaml
+seed_configs/mice_seed2024.yaml,mice,2024,done,2026-05-19 06:18:07,2026-05-19 06:19:26,0
+[2026-05-19 06:19:26] RUN seed_configs/mice_seed3407.yaml
+seed_configs/mice_seed3407.yaml,mice,3407,done,2026-05-19 06:19:26,2026-05-19 06:20:31,0
+[2026-05-19 06:20:31] RUN seed_configs/mice_seed42.yaml
+seed_configs/mice_seed42.yaml,mice,42,done,2026-05-19 06:20:31,2026-05-19 06:21:37,0
+[2026-05-19 06:21:37] RUN seed_configs/mice_seed5051.yaml
+seed_configs/mice_seed5051.yaml,mice,5051,done,2026-05-19 06:21:37,2026-05-19 06:22:47,0
+[2026-05-19 06:22:47] RUN seed_configs/random_forest_seed2024.yaml
+seed_configs/random_forest_seed2024.yaml,random_forest,2024,done,2026-05-19 06:22:47,2026-05-19 06:57:46,0
+[2026-05-19 06:57:46] RUN seed_configs/random_forest_seed3407.yaml
+seed_configs/random_forest_seed3407.yaml,random_forest,3407,done,2026-05-19 06:57:46,2026-05-19 07:32:43,0
+[2026-05-19 07:32:43] RUN seed_configs/random_forest_seed42.yaml
+seed_configs/random_forest_seed42.yaml,random_forest,42,done,2026-05-19 07:32:43,2026-05-19 08:07:45,0
+[2026-05-19 08:07:45] RUN seed_configs/random_forest_seed5051.yaml
+seed_configs/random_forest_seed5051.yaml,random_forest,5051,done,2026-05-19 08:07:45,2026-05-19 08:42:14,0
+[2026-05-19 08:42:14] RUN seed_configs/rnn_seed2024.yaml
+seed_configs/rnn_seed2024.yaml,rnn,2024,done,2026-05-19 08:42:14,2026-05-19 09:06:50,0
+[2026-05-19 09:06:50] RUN seed_configs/rnn_seed3407.yaml
+seed_configs/rnn_seed3407.yaml,rnn,3407,done,2026-05-19 09:06:50,2026-05-19 09:34:48,0
+[2026-05-19 09:34:48] RUN seed_configs/rnn_seed42.yaml
+seed_configs/rnn_seed42.yaml,rnn,42,done,2026-05-19 09:34:48,2026-05-19 10:19:26,0
+[2026-05-19 10:19:26] RUN seed_configs/rnn_seed5051.yaml
+seed_configs/rnn_seed5051.yaml,rnn,5051,done,2026-05-19 10:19:26,2026-05-19 10:54:32,0
+[2026-05-19 10:54:32] RUN seed_configs/transformer_seed2024.yaml
+seed_configs/transformer_seed2024.yaml,transformer,2024,done,2026-05-19 10:54:32,2026-05-19 13:08:54,0
+[2026-05-19 13:08:54] RUN seed_configs/transformer_seed3407.yaml
+seed_configs/transformer_seed3407.yaml,transformer,3407,done,2026-05-19 13:08:54,2026-05-19 14:42:58,0
+[2026-05-19 14:42:58] RUN seed_configs/transformer_seed42.yaml
+seed_configs/transformer_seed42.yaml,transformer,42,done,2026-05-19 14:42:58,2026-05-19 16:14:05,0
+[2026-05-19 16:14:05] RUN seed_configs/transformer_seed5051.yaml
+seed_configs/transformer_seed5051.yaml,transformer,5051,done,2026-05-19 16:14:05,2026-05-19 17:18:22,0

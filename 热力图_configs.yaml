@@ -1,0 +1,51 @@
+# 修改这里的路径即可。
+# root 应该是包含 seed42/seed2024/seed3407/seed5051 四个文件夹的总目录。
+# 每个 seed 的结果文件应类似：root/seed42/results/test_metrics_by_target_L126.csv
+
+output_dir: /home/fanyunkai/FYK_Saits_feature/indicator_heatmap_outputs
+
+seeds: [42, 2024, 3407, 5051]
+lengths: [6, 18, 42, 84, 126, 168, 210, 252]
+target_order: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+# 论文图建议用英文标签，避免 matplotlib 中文字体乱码。
+target_labels:
+  总氮: TN
+  总磷: TP
+  水温: WT
+  pH: pH
+  溶解氧: DO
+
+# 这里改成你真实的四个模型结果总目录。
+models:
+  pure:
+    label: Pure SAITS
+    root: /home/fanyunkai/FYK_Saits_feature/saits_1_baseline
+  met:
+    label: SAITS + Met residual
+    root: /home/fanyunkai/FYK_Saits_feature/saits_2_指标级气象
+  upstream:
+    label: SAITS + Upstream residual
+    root: /home/fanyunkai/FYK_Saits_feature/saits_3_指标级上游
+  main:
+    label: Proposed scale-gate model
+    root: /home/fanyunkai/FYK_Saits_feature/saits_6_气象和上游调节门控
+
+# 需要生成的提升热力图：variant 相对 baseline 的 RMSE 改善率。
+# improvement = (RMSE_baseline - RMSE_variant) / RMSE_baseline * 100
+comparisons:
+  main_vs_pure:
+    baseline: pure
+    variant: main
+    title: Proposed model vs Pure SAITS
+  met_vs_pure:
+    baseline: pure
+    variant: met
+    title: Meteorological residual vs Pure SAITS
+  upstream_vs_pure:
+    baseline: pure
+    variant: upstream
+    title: Upstream residual vs Pure SAITS
+
+# 长缺失平均列，用于输出补充表。
+long_lengths: [84, 126, 168, 210, 252]
+very_long_lengths: [126, 168, 210, 252]

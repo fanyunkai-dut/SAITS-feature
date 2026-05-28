@@ -1,0 +1,37 @@
+# Effective correction analysis for current main model:
+# SAITS + Bidirectional spatial residuals + Meteorological residual + sigmoid source gate.
+
+output_dir: /home/fanyunkai/FYK_Saits_feature/val_4_最新有效校正分析
+
+block_lengths: [6, 18, 42, 84, 126, 168, 210, 252]
+analysis_num_workers: 0
+# batch_size_override: 4
+
+target_names:
+  - '总氮'
+  - '总磷'
+  - '水温'
+  - 'pH'
+  - '溶解氧'
+
+target_short_names:
+  总氮: TN
+  总磷: TP
+  水温: WT
+  pH: pH
+  溶解氧: DO
+
+main_model:
+  root: /home/fanyunkai/FYK_Saits_feature/saits_5.3_气象和上下游门控
+  train_script: /home/fanyunkai/FYK_Saits_feature/saits_model/saits_5.3_气象和上下游门控.py
+  seeds: [42, 2024, 3407, 5051]
+
+  config_candidates:
+    - "{root}/seed_configs/saits_up_down_met_sigmoid_gate_seed{seed}.yaml"
+    - "{root}/seed{seed}/results/used_config.yaml"
+    - "{root}/seed{seed}/results/config.yaml"
+    - "{root}/seed{seed}/saits_up_down_met_sigmoid_gate_longgap.yaml"
+
+  checkpoint_candidates:
+    - "{root}/seed{seed}/results/best_model.pt"
+    - "{root}/seed{seed}/best_model.pt"

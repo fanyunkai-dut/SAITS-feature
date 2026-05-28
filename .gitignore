@@ -1,0 +1,13 @@
+*.nc
+*.zip
+*.csv
+*.npy
+*.npz
+*.xlsx
+*.txt
+*.png
+*.html
+*.pkl
+*.json
+*.pdf
+*.svg

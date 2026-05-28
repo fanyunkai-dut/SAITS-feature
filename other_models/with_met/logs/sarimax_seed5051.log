@@ -1,0 +1,31 @@
+[2026-05-18 04:34:07] RUN seed_configs/sarimax_seed5051.yaml
+/home/fanyunkai/.conda/envs/tf_env_gpu/lib/python3.10/site-packages/statsmodels/base/model.py:607: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  warnings.warn("Maximum Likelihood optimization failed to "
+========== Benchmark data ==========
+DATA_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/preprocessed_data.npy
+FEATURE_NAMES_PATH: /home/fanyunkai/FYK_Saits_feature/预处理数据/feature_names.pkl
+data shape: (10704, 28, 47)
+targets: ['总氮', '总磷', '水温', 'pH', '溶解氧']
+target observed ratio: 0.795235
+met features: ['P4', 'P12', 'P24', 'P72', 'Imax24', 'API72', 'T_now', 'T24_mean', 'SWD24_mean', 'Wind24_mean', 'SWD_now']
+split T: train=7492, val=1605, test=1607
+====================================
+[MODEL] sarimax
+[OUTPUT_DIR] /home/fanyunkai/FYK_Saits_feature/other_models/baseline_benchmark_results/sarimax/seed5051/results
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L6] rmse=0.972194 mae=0.756379 r2=0.008117 count=64680
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L18] rmse=0.981950 mae=0.763059 r2=0.005373 count=194040
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L42] rmse=0.968870 mae=0.751832 r2=0.005846 count=452340
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L84] rmse=0.968537 mae=0.756585 r2=0.006080 count=780780
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L126] rmse=0.935886 mae=0.729544 r2=0.004679 count=799470
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L168] rmse=0.946402 mae=0.722109 r2=0.003496 count=522480
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L210] rmse=0.878220 mae=0.666223 r2=0.003837 count=347550
+[INFO] test dataset windows: 2156 | T=1607, S=28, stride=12
+[TEST-sarimax-L252] rmse=0.813737 mae=0.621467 r2=0.014573 count=219240
+[DONE]
